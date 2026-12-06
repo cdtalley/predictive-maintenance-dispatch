@@ -1,0 +1,194 @@
+{
+  "data": "synthetic",
+  "fleet": {
+    "devices": 1200,
+    "horizon_days": 365,
+    "failures_in_horizon": 1112,
+    "seed": 7
+  },
+  "split": {
+    "train_labels_known_by_day": 150,
+    "calibration_and_tuning_days": [
+      151,
+      200
+    ],
+    "test_days": [
+      200,
+      364
+    ],
+    "train_rows": 112827,
+    "calibration_rows": 9638,
+    "test_rows": 54101
+  },
+  "rul_model_test": {
+    "mae_days": 2.6788832408125707,
+    "mae_days_true_rul_le_14": 4.355698958169807,
+    "baseline_constant_mae_days": 10.027060497957525,
+    "baseline_constant_mae_days_true_rul_le_14": 37.63985756385069,
+    "n_rows": 54101.0
+  },
+  "policy": {
+    "risk_threshold": 0.8,
+    "horizon_days": 21,
+    "tuning_grid_on_days_before_test": [
+      {
+        "threshold": 0.3,
+        "cost": 202720.0,
+        "prevented": 209,
+        "orders": 390
+      },
+      {
+        "threshold": 0.4,
+        "cost": 202720.0,
+        "prevented": 209,
+        "orders": 390
+      },
+      {
+        "threshold": 0.5,
+        "cost": 182680.0,
+        "prevented": 209,
+        "orders": 340
+      },
+      {
+        "threshold": 0.6,
+        "cost": 182680.0,
+        "prevented": 209,
+        "orders": 340
+      },
+      {
+        "threshold": 0.7,
+        "cost": 182680.0,
+        "prevented": 209,
+        "orders": 340
+      },
+      {
+        "threshold": 0.8,
+        "cost": 170320.0,
+        "prevented": 209,
+        "orders": 311
+      }
+    ]
+  },
+  "cost_assumptions": {
+    "unplanned_downtime_h": 48.0,
+    "planned_downtime_h": 2.0,
+    "downtime_cost_per_h": 120.0,
+    "emergency_roll_cost": 400.0,
+    "planned_roll_cost": 180.0
+  },
+  "simulation_test": {
+    "window": [
+      200,
+      365
+    ],
+    "devices_in_scope": 703,
+    "failures_baseline": 615,
+    "failures_policy": 15,
+    "failures_prevented": 600,
+    "prevention_rate": 0.975609756097561,
+    "orders_created": 638,
+    "planned_visits": 626,
+    "misrouted_visits": 1,
+    "early_replacements": 0,
+    "diagnosis_accuracy": 0.9984326018808778,
+    "out_of_region_assignments": 51,
+    "unplanned_downtime_h_baseline": 29520.0,
+    "unplanned_downtime_h_policy": 1970.0,
+    "downtime_h_avoided": 27550.0,
+    "truck_rolls_baseline": 615,
+    "truck_rolls_policy": 641,
+    "cost_baseline": 3788400.0,
+    "cost_policy": 355080.0,
+    "mean_days_order_to_visit": 1.378594249201278
+  },
+  "agent_golden_scenarios": {
+    "direct": {
+      "runner": "direct",
+      "scenarios": 9,
+      "scenarios_passed": 9,
+      "tool_calls_expected": 26,
+      "tool_calls_correct": 26
+    },
+    "adk_offline": {
+      "runner": "adk_offline",
+      "scenarios": 9,
+      "scenarios_passed": 9,
+      "tool_calls_expected": 26,
+      "tool_calls_correct": 26
+    },
+    "details": [
+      {
+        "name": "healthy_no_action",
+        "passed": true,
+        "calls_expected": 2,
+        "calls_actual": 2,
+        "calls_matched": 2,
+        "detail": "ok"
+      },
+      {
+        "name": "battery_imminent_p1",
+        "passed": true,
+        "calls_expected": 4,
+        "calls_actual": 4,
+        "calls_matched": 4,
+        "detail": "ok"
+      },
+      {
+        "name": "motor_wear_p2",
+        "passed": true,
+        "calls_expected": 4,
+        "calls_actual": 4,
+        "calls_matched": 4,
+        "detail": "ok"
+      },
+      {
+        "name": "connectivity_west_routes_out_of_region",
+        "passed": true,
+        "calls_expected": 4,
+        "calls_actual": 4,
+        "calls_matched": 4,
+        "detail": "ok"
+      },
+      {
+        "name": "below_threshold_no_order",
+        "passed": true,
+        "calls_expected": 2,
+        "calls_actual": 2,
+        "calls_matched": 2,
+        "detail": "ok"
+      },
+      {
+        "name": "open_order_no_duplicate",
+        "passed": true,
+        "calls_expected": 1,
+        "calls_actual": 1,
+        "calls_matched": 1,
+        "detail": "ok"
+      },
+      {
+        "name": "unknown_device_handled",
+        "passed": true,
+        "calls_expected": 1,
+        "calls_actual": 1,
+        "calls_matched": 1,
+        "detail": "ok"
+      },
+      {
+        "name": "insufficient_history_skipped",
+        "passed": true,
+        "calls_expected": 1,
+        "calls_actual": 1,
+        "calls_matched": 1,
+        "detail": "ok"
+      },
+      {
+        "name": "mixed_batch",
+        "passed": true,
+        "calls_expected": 7,
+        "calls_actual": 7,
+        "calls_matched": 7,
+        "detail": "ok"
+      }
+    ]
+  }
+}
