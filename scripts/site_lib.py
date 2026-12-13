@@ -55,6 +55,19 @@ h1{font-size:clamp(26px,4.2vw,38px);line-height:1.15;margin:8px 0 10px;letter-sp
 .btn:focus-visible,.fleet-row:focus-visible,.sig-tab:focus-visible,.story-step:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .story-status{font:12.5px var(--mono);color:var(--muted)}
 
+/* ---- client story strip ---- */
+.client-story{border:1px solid var(--border);border-radius:12px;background:rgba(10,15,26,.92);margin:0 0 14px;overflow:hidden}
+.client-story-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--border);background:var(--panel2)}
+.client-story-head h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.client-story-head .note{font:11.5px var(--mono);color:var(--warn)}
+.client-story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.client-cell{padding:14px 14px 16px;border-right:1px solid var(--border);min-width:0}
+.client-cell:last-child{border-right:0}
+.client-cell .label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin:0 0 8px}
+.client-cell p{margin:0;font-size:13.5px;line-height:1.45;color:#c9d2e4}
+.client-roles{font-size:12.5px;color:var(--muted);margin:0 0 16px;padding:0 2px}
+
 /* ---- guided story ---- */
 .story{border:1px solid var(--border);border-radius:14px;background:rgba(10,15,26,.95);overflow:hidden;margin:0 0 10px;
   box-shadow:0 0 0 1px rgba(109,155,255,.05),0 28px 70px rgba(0,0,0,.4)}
@@ -209,6 +222,9 @@ ul.tight{padding-left:20px;margin:8px 0}ul.tight li{margin:5px 0}
 footer{border-top:1px solid var(--border);padding:28px 0 44px;color:var(--muted);font-size:14px}
 
 @media(max-width:860px){
+  .client-story-grid{grid-template-columns:1fr}
+  .client-cell{border-right:0;border-bottom:1px solid var(--border)}
+  .client-cell:last-child{border-bottom:0}
   .story-body{grid-template-columns:1fr}
   .story-copy{border-right:0;border-bottom:1px solid var(--border)}
   .payoff-grid{grid-template-columns:1fr}

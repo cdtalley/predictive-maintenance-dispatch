@@ -47,8 +47,8 @@ story = f"""
   </div>
   <div class="story-body" id="story-stage" data-step="sense">
     <div class="story-copy">
-      <h3 id="story-title">1 · Sensor window + fault diagnosis</h3>
-      <p class="beat" id="story-beat">Trailing sensor window and z-score diagnosis for the selected device.</p>
+      <h3 id="story-title">1 · Situation: regional fleet, limited crews</h3>
+      <p class="beat" id="story-beat">Illustrative operator: IoT / HVAC gear across regions, fixed technician capacity.</p>
       <div class="btns" style="margin:0">
         <button type="button" class="btn p xl" id="btn-story">Run pipeline</button>
         <a class="btn" href="#console">Policy console</a>
@@ -258,8 +258,37 @@ compare = f"""
 <p class="sub">Synthetic seed-7 fleet: 1,200 devices over the year; the {S["devices_in_scope"]} above are those still alive at day 200, when the test window starts. RUL MAE <span id="pub-mae">{M["mae_days"]:.2f} vs {M["baseline_constant_mae_days"]:.2f}</span> days.</p>
 """
 
+client_story = f"""
+<div class="client-story" id="client-story" aria-label="Illustrative client story">
+  <div class="client-story-head">
+    <h2>Client story</h2>
+    <span class="note">Illustrative scenario · not a named customer</span>
+  </div>
+  <div class="client-story-grid">
+    <div class="client-cell">
+      <div class="label">1 · The situation</div>
+      <p>An IoT / HVAC operator with regional field crews wants fewer unplanned outages without sending a truck for every noisy sensor spike.</p>
+    </div>
+    <div class="client-cell">
+      <div class="label">2 · What breaks</div>
+      <p>Devices fail quietly until a customer complains; the visit becomes an emergency roll—often the wrong skill or region—and downtime has already started. A RUL score alone does not decide who goes when.</p>
+    </div>
+    <div class="client-cell">
+      <div class="label">3 · What I built</div>
+      <p>Drake Talley built a remaining-useful-life model with calibrated P(fail ≤ 21d), a risk-threshold policy (P1/P2/P3), and a Google ADK agent that opens skill-matched work orders and routes technicians—offline, no API key.</p>
+    </div>
+    <div class="client-cell">
+      <div class="label">4 · How you know it works</div>
+      <p>Synthetic seed-7 held-out window ({S["devices_in_scope"]} devices alive at day 200): failures {S["failures_baseline"]} → {S["failures_policy"]}; RUL MAE {M["mae_days"]:.2f} d vs {M["baseline_constant_mae_days"]:.2f} d constant baseline; {G["adk_offline"]["tool_calls_correct"]}/{G["adk_offline"]["tool_calls_expected"]} golden ADK tool calls offline.</p>
+    </div>
+  </div>
+</div>
+<p class="client-roles">Roles this maps to: Forward Deployed Engineer, AI Engineer, Data Scientist, ML Engineer.</p>
+"""
+
 hero_extra = f"""
 <p class="hero-point">Predict days of remaining life, open a skill-matched work order when calibrated risk clears the threshold, and route a technician — offline, no API key. Held-out synthetic test window: <strong>{S["failures_baseline"]} → {S["failures_policy"]} failures</strong> on {S["devices_in_scope"]} devices.</p>
+{client_story}
 <div class="btns">
   <a class="btn p xl" href="#demo" id="hero-run-link">Run pipeline</a>
   <a class="btn" href="{GH}">GitHub</a>
