@@ -1,6 +1,6 @@
 # predictive-maintenance-dispatch
 
-**[Live demo: https://predictive-maintenance-dispatch.vercel.app](https://predictive-maintenance-dispatch.vercel.app)** (results from this repo's committed synthetic-data run)
+**[Live demo: https://predictive-maintenance-dispatch.vercel.app](https://predictive-maintenance-dispatch.vercel.app)** — interactive browser demo on committed synthetic data (no API key).
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -8,6 +8,8 @@
 ![Runs offline](https://img.shields.io/badge/LLM-optional%20(offline%20by%20default)-lightgrey)
 
 **Predict which devices will fail, then turn the prediction into a prioritized, skill-matched, region-routed work order before the truck has to roll in an emergency. A Google ADK agent runs the dispatch, fully offline with no API key.**
+
+![Interactive dispatch demo](docs/demo.png)
 
 ## The business problem
 
