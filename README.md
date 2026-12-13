@@ -2,12 +2,18 @@
 
 **[Live demo: https://predictive-maintenance-dispatch.vercel.app](https://predictive-maintenance-dispatch.vercel.app)** (results from this repo's committed synthetic-data run)
 
+[![Live demo page: top of the page, desktop](docs/demo-screenshot.png)](https://predictive-maintenance-dispatch.vercel.app)
+
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Google ADK](https://img.shields.io/badge/agent-Google%20ADK-4285F4)
 ![Runs offline](https://img.shields.io/badge/LLM-optional%20(offline%20by%20default)-lightgrey)
 
 **Predict which devices will fail, then turn the prediction into a prioritized, skill-matched, region-routed work order before the truck has to roll in an emergency. A Google ADK agent runs the dispatch, fully offline with no API key.**
+
+## In plain language
+
+Equipment tends to break before anyone is sent out, so repairs become costly emergency visits. This project predicts how many days each device has left, turns the riskiest ones into work orders, and has an AI agent assign a technician with the right skill in the right region. On a simulated fleet of 703 devices, failures fell from 615 when every device ran to failure to 15 with predictive dispatch, avoiding 27,550 hours of unplanned downtime. These are simulation results, not field results. The point is how a prediction becomes a scheduled job instead of a report nobody acts on.
 
 ## The business problem
 

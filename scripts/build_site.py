@@ -63,6 +63,7 @@ sim_tbl = table(
 )
 
 body = ""
+body += section("plain", "In plain language", "<p>Equipment tends to break before anyone is sent out, so repairs become costly emergency visits. This project predicts how many days each device has left, turns the riskiest ones into work orders, and has an AI agent assign a technician with the right skill in the right region. On a simulated fleet of 703 devices, failures fell from 615 when every device ran to failure to 15 with predictive dispatch, avoiding 27,550 hours of unplanned downtime. These are simulation results, not field results. The point is how a prediction becomes a scheduled job instead of a report nobody acts on.</p>")
 body += section(
     "what",
     "What it does",
