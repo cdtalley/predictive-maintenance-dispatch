@@ -242,7 +242,7 @@ compare = f"""
     <div class="label">With predictive dispatch</div>
     <div class="big ok" id="pub-fail-pol">{S["failures_policy"]}</div>
     <div class="detail">failures · cost <span id="pub-cost-pol">{usd(S["cost_policy"])}</span> · <span id="pub-down">{S["downtime_h_avoided"]:,.0f} h</span> downtime avoided</div>
-    <div class="meaning">Same devices, same window, seed-7 synthetic fleet</div>
+    <div class="meaning">Same {S["devices_in_scope"]} devices in the test window</div>
   </div>
 </div>
 <div class="two">
@@ -255,11 +255,11 @@ compare = f"""
     <p class="meaning">Tuning-window cost by risk threshold (days 151–200 only). Highlighted bar is the chosen 0.8.</p>
   </div>
 </div>
-<p class="sub">Published seed-7 run: 1,200 devices, test window days 200–364. RUL MAE <span id="pub-mae">{M["mae_days"]:.2f} vs {M["baseline_constant_mae_days"]:.2f}</span> days.</p>
+<p class="sub">Synthetic seed-7 fleet: 1,200 devices over the year; the {S["devices_in_scope"]} above are those still alive at day 200, when the test window starts. RUL MAE <span id="pub-mae">{M["mae_days"]:.2f} vs {M["baseline_constant_mae_days"]:.2f}</span> days.</p>
 """
 
 hero_extra = f"""
-<p class="hero-point">On the published synthetic run, <strong>{S["failures_baseline"]} failures become {S["failures_policy"]}</strong>. Press Run the demo — sensors → risk → agent tools → payoff, about 18 seconds, no API key.</p>
+<p class="hero-point">On the published synthetic test window, <strong>{S["failures_baseline"]} failures become {S["failures_policy"]}</strong> (same {S["devices_in_scope"]} devices). Press Run the demo — sensors → risk → agent tools → payoff, about 18 seconds, no API key.</p>
 <div class="btns">
   <a class="btn p xl" href="#demo" id="hero-run-link">Run the demo</a>
   <a class="btn" href="{GH}">GitHub</a>
@@ -274,9 +274,9 @@ sections += section(
     "In plain language",
     f"""
 <div class="prose">
-<p>Field equipment fails quietly until a customer notices. By then the visit is an emergency: the wrong skill may be on the truck, the region may be short-staffed, and downtime has already started. Predicting failure is only half the job. Someone still has to decide which devices get a visit, how soon, with which skill, and which technician can take the work.</p>
-<p>This repository is that path end to end on a simulated fleet. Telemetry feeds windowed features. A gradient-boosting RUL model, trained with an honest time-based split, estimates days of life left and a calibrated probability of failing inside 21 days. A threshold turns that risk into P1 / P2 / P3 work orders. Diagnosis maps drifted signals to the skill the order needs. A Google ADK agent runs four tools — health, RUL, create order, assign technician — and can do it offline with no API key.</p>
-<p>The guided demo above replays that loop in the browser. The Results section is the full 1,200-device seed-7 experiment committed in this repo ({S["failures_baseline"]} → {S["failures_policy"]} failures on the test window).</p>
+<p>Equipment tends to break before anyone is sent out, so repairs become costly emergency visits. This project predicts how many days each device has left, turns the riskiest ones into work orders, and has an AI agent assign a technician with the right skill in the right region.</p>
+<p>The synthetic fleet has 1,200 devices over a year. The published comparison uses the {S["devices_in_scope"]} still alive at the start of the test window: failures on those devices fell from {S["failures_baseline"]} when every device ran to failure to {S["failures_policy"]} with predictive dispatch, avoiding {S["downtime_h_avoided"]:,.0f} hours of unplanned downtime. These are simulation results, not field results. The point is how a prediction becomes a scheduled job instead of a report nobody acts on.</p>
+<p>The guided demo above replays that loop in the browser on a smaller scored panel. Full numbers are in Results.</p>
 </div>
 """,
 )

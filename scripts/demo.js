@@ -403,16 +403,19 @@
     {
       id: "payoff",
       title: "4 · See the payoff",
-      beat: "On the full synthetic fleet (1,200 devices), waiting for failure left 615 down. Predictive dispatch left 15.",
+      beat:
+        "The year-long synthetic fleet has 1,200 devices. The published score uses the 703 still alive when the test window starts: waiting for failure left 615 down; predictive dispatch left 15.",
     },
   ];
 
   function setStoryStep(idx) {
     const stage = el("story-stage");
     if (!stage) return;
-    stage.querySelectorAll(".story-step").forEach((n, i) => {
+    // Pills live in #story-steps (outside #story-stage).
+    document.querySelectorAll("#story-steps .story-step").forEach((n, i) => {
       n.classList.toggle("is-active", i === idx);
       n.classList.toggle("is-done", i < idx);
+      n.setAttribute("aria-current", i === idx ? "step" : "false");
     });
     const s = STORY_STEPS[idx];
     el("story-title").textContent = s.title;
@@ -643,7 +646,7 @@
       '<div class="big ok" id="story-fail-to">' +
       S.failures_policy +
       "</div>" +
-      '<div class="meaning">Same 703 devices, same window, seed-7 synthetic fleet</div></div>' +
+      '<div class="meaning">Same 703 devices in the test window (alive at day 200)</div></div>' +
       "</div>" +
       '<div class="story-metrics">' +
       metric("Downtime avoided", Math.round(S.downtime_h_avoided).toLocaleString() + " h", "Unplanned hours not spent waiting on a broken unit") +
@@ -663,7 +666,7 @@
       ) +
       "</div>" +
       '<div class="chart-box"><svg id="story-cum" role="img" aria-label="Cumulative failures"></svg></div>' +
-      '<p class="story-caption">Cumulative failures over the published test window. Red = run to failure. Blue = predictive dispatch. Synthetic data.</p>' +
+      '<p class="story-caption">Cumulative failures on those 703 devices over the test window. Red = run to failure. Blue = predictive dispatch. Fleet size overall: 1,200. Synthetic data.</p>' +
       '<span id="story-down" class="sr-only"></span><span id="story-cost" class="sr-only"></span>' +
       "</div>";
   }

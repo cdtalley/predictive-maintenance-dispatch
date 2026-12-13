@@ -36,10 +36,11 @@ code,pre,.mono{font-family:var(--mono)}
 .wrap-narrow{max-width:760px}
 
 nav{border-bottom:1px solid var(--border);backdrop-filter:blur(10px);background:rgba(5,7,12,.85);position:sticky;top:0;z-index:20}
-nav .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:56px;font-size:13.5px}
-nav .l{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--fg)}
-nav .brand{color:var(--fg);font-weight:600;letter-spacing:-.01em}
+nav .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;height:52px;font-size:13.5px}
+nav .l{display:flex;gap:14px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--fg)}
+nav .brand{color:var(--fg);font-weight:600;letter-spacing:-.01em;flex-shrink:0}
+nav .nav-wide{display:inline}
 
 header.hero{padding:28px 0 6px}
 .kicker{font:12.5px/1.3 var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
@@ -62,6 +63,7 @@ h1{font-size:clamp(28px,4.6vw,40px);line-height:1.1;margin:8px 0 10px;letter-spa
 .story-step{font:11.5px var(--mono);padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--faint);cursor:pointer}
 .story-step.is-active{color:var(--fg);border-color:#3a4d78;background:var(--accent-soft)}
 .story-step.is-done{color:var(--accent);border-color:#243560}
+.story-step.is-done:not(.is-active){opacity:.85}
 .story-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;min-height:300px}
 .story-copy{padding:22px 20px;border-right:1px solid var(--border)}
 .story-copy h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
@@ -225,8 +227,10 @@ footer{border-top:1px solid var(--border);padding:28px 0 44px;color:var(--muted)
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:12px}.stat .v{font-size:20px}
   .br{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.bl{grid-column:1/-1}
   .desk{display:none}.mob{display:block}.two{grid-template-columns:1fr}
-  header.hero{padding:22px 0 6px}nav .brand{display:none}h2{font-size:21px}
-  nav .l a:nth-child(n+4){display:none}
+  header.hero{padding:22px 0 6px}h2{font-size:21px}
+  nav .wrap{height:48px;padding:0 16px;gap:10px}
+  nav .l{gap:12px;font-size:12.5px}
+  nav .nav-wide{display:none}
   .story-viz{max-height:none}
   .payoff-col .big{font-size:28px}
   .fleet-list{overflow-x:auto;overscroll-behavior-x:contain}
@@ -484,7 +488,7 @@ def page(
 </head>
 <body>
 <<nav><div class="wrap"><a class="brand" href="{PORTFOLIO}">{AUTHOR}</a>
-<div class="l"><a href="#demo">Demo</a><a href="#console">Explore</a><a href="#build">For your team</a><a href="#results">Results</a><a href="{gh}">GitHub</a><a href="{PORTFOLIO}">draketalley.ai</a></div></div></nav>
+<div class="l"><a href="#demo">Demo</a><a href="#console">Explore</a><a class="nav-wide" href="#build">For your team</a><a href="#results">Results</a><a href="{gh}">GitHub</a></div></div></nav>
 <header class="hero"><div class="wrap">
 <div class="kicker">{esc(kicker or repo)}</div>
 <h1>{esc(tagline)}</h1>

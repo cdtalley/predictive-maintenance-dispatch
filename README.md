@@ -2,6 +2,8 @@
 
 **[Live demo: https://predictive-maintenance-dispatch.vercel.app](https://predictive-maintenance-dispatch.vercel.app)** — interactive browser demo on committed synthetic data (no API key).
 
+[![Live demo page: top of the page, desktop](docs/demo-screenshot.png)](https://predictive-maintenance-dispatch.vercel.app)
+
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Google ADK](https://img.shields.io/badge/agent-Google%20ADK-4285F4)
@@ -9,7 +11,11 @@
 
 **Predict which devices will fail, then turn the prediction into a prioritized, skill-matched, region-routed work order before the truck has to roll in an emergency. A Google ADK agent runs the dispatch, fully offline with no API key.**
 
-![Interactive dispatch demo](docs/demo.png)
+[![Interactive dispatch demo](docs/demo.png)](https://predictive-maintenance-dispatch.vercel.app)
+
+## In plain language
+
+Equipment tends to break before anyone is sent out, so repairs become costly emergency visits. This project predicts how many days each device has left, turns the riskiest ones into work orders, and has an AI agent assign a technician with the right skill in the right region. The synthetic fleet has 1,200 devices over a year; the published comparison uses the 703 still alive at the start of the test window. Failures on those 703 fell from 615 when every device ran to failure to 15 with predictive dispatch, avoiding 27,550 hours of unplanned downtime. These are simulation results, not field results. The point is how a prediction becomes a scheduled job instead of a report nobody acts on.
 
 ## The business problem
 
@@ -27,7 +33,7 @@ This repository is that whole path on a simulated fleet: telemetry, a remaining-
 
 ## Production context
 
-This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on IoT device telemetry and access-event data, which delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
+At SentriLock (2022–2025), Drake Talley owned the data science and analytics on IoT device telemetry and access-event data. That production work delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
 
 Those are results from production work, not from this repository. Everything in [Results](#results-synthetic-data) below comes from running this code on a synthetic fleet. Related repositories: [iot-incident-agent](https://github.com/cdtalley/iot-incident-agent) (detecting and costing incidents in IoT telemetry), [Google-ADK-Portfolio](https://github.com/cdtalley/Google-ADK-Portfolio) (Google ADK multi-agent apps), and [leakage-audit](https://github.com/cdtalley/leakage-audit) (the label-leakage checks that shaped the split used here).
 
