@@ -31,9 +31,7 @@ This repository is that whole path on a simulated fleet: telemetry, a remaining-
 
 ## Production context
 
-This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on IoT device telemetry and access-event data, which delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
-
-Those are results from production work, not from this repository. Everything in [Results](#results-synthetic-data) below comes from running this code on a synthetic fleet. Related repositories: [iot-incident-agent](https://github.com/cdtalley/iot-incident-agent) (detecting and costing incidents in IoT telemetry), [Google-ADK-Portfolio](https://github.com/cdtalley/Google-ADK-Portfolio) (Google ADK multi-agent apps), and [leakage-audit](https://github.com/cdtalley/leakage-audit) (the label-leakage checks that shaped the split used here).
+This repository is not a port of an employer system. Everything in [Results](#results-synthetic-data) below comes from running this code on a synthetic fleet. Related repositories: [iot-incident-agent](https://github.com/cdtalley/iot-incident-agent) (detecting and costing incidents in IoT telemetry), [Google-ADK-Portfolio](https://github.com/cdtalley/Google-ADK-Portfolio) (Google ADK multi-agent apps), and [leakage-audit](https://github.com/cdtalley/leakage-audit) (the label-leakage checks that shaped the split used here).
 
 ---
 
