@@ -41,17 +41,17 @@ story = f"""
   <div class="story-bar">
     <div class="story-steps" id="story-steps" role="tablist" aria-label="Demo steps"></div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-      <span class="story-status" id="story-status">Ready · about 18 seconds</span>
+      <span class="story-status" id="story-status">Ready · ~18s guided replay</span>
       <span class="sim-badge">Synthetic data</span>
     </div>
   </div>
   <div class="story-body" id="story-stage" data-step="sense">
     <div class="story-copy">
-      <h3 id="story-title">1 · Spot the drift</h3>
-      <p class="beat" id="story-beat">A motor current trace is climbing. Sensors say the device is degraded.</p>
+      <h3 id="story-title">1 · Sensor window + fault diagnosis</h3>
+      <p class="beat" id="story-beat">Trailing sensor window and z-score diagnosis for the selected device.</p>
       <div class="btns" style="margin:0">
-        <button type="button" class="btn p xl" id="btn-story">Run the demo</button>
-        <a class="btn" href="#console">Explore yourself</a>
+        <button type="button" class="btn p xl" id="btn-story">Run pipeline</button>
+        <a class="btn" href="#console">Policy console</a>
       </div>
     </div>
     <div class="story-viz" id="story-viz" aria-live="polite"></div>
@@ -60,7 +60,7 @@ story = f"""
 """
 
 console = f"""
-<div class="console" id="console" aria-label="Interactive dispatch console">
+<div class="console" id="console" aria-label="Policy console: threshold, capacity, ADK tool trace">
   <div class="console-bar">
     <div class="controls">
       <div class="ctrl">
@@ -85,7 +85,7 @@ console = f"""
   </div>
   <div class="console-grid">
     <aside class="console-side">
-      <div class="side-h"><h3>Fleet panel</h3><span>{len(PANEL["devices"])} devices</span></div>
+      <div class="side-h"><h3>Scored device panel</h3><span>{len(PANEL["devices"])} devices</span></div>
       <div class="fleet-list" id="fleet-list" role="listbox" aria-label="Devices"></div>
       <div class="live-strip" aria-live="polite">
         <div><div class="v" id="live-orders">0</div><div class="k">orders</div><div class="meaning" id="live-orders-m"></div></div>
@@ -95,7 +95,7 @@ console = f"""
         <div><div class="v" id="live-late">0</div><div class="k">too late</div><div class="meaning" id="live-late-m"></div></div>
         <div><div class="v" id="live-bands">—</div><div class="k">priority mix</div><div class="meaning" id="live-bands-m"></div></div>
       </div>
-      <div class="sched-wrap"><h4>Dispatch plan</h4><div id="schedule-list"></div></div>
+      <div class="sched-wrap"><h4>Scheduler assignments</h4><div id="schedule-list"></div></div>
       <p class="panel-note" id="panel-note"></p>
     </aside>
     <div class="console-main">
@@ -116,7 +116,7 @@ console = f"""
       <div class="signal-tabs" id="signal-tabs" role="tablist" aria-label="Sensor traces"></div>
       <div class="chart-box"><svg id="trace-chart" role="img" aria-label="Sensor trace chart"></svg></div>
       <div class="pipe-wrap">
-        <h4>Agent tool trace</h4>
+        <h4>ADK tool-call trace</h4>
         <div id="pipeline"></div>
       </div>
     </div>
@@ -233,16 +233,16 @@ sim_tbl = table(
 compare = f"""
 <div class="compare" aria-label="Before and after on the published synthetic run">
   <div class="col before">
-    <div class="label">If you wait for failure</div>
+    <div class="label">Run-to-failure baseline</div>
     <div class="big bad" id="pub-fail-base">{S["failures_baseline"]}</div>
     <div class="detail">failures on {S["devices_in_scope"]} devices · cost <span id="pub-cost-base">{usd(S["cost_baseline"])}</span></div>
     <div class="meaning">No predictive visits — every failure is an emergency roll</div>
   </div>
   <div class="col after">
-    <div class="label">With predictive dispatch</div>
+    <div class="label">Predictive dispatch policy</div>
     <div class="big ok" id="pub-fail-pol">{S["failures_policy"]}</div>
     <div class="detail">failures · cost <span id="pub-cost-pol">{usd(S["cost_policy"])}</span> · <span id="pub-down">{S["downtime_h_avoided"]:,.0f} h</span> downtime avoided</div>
-    <div class="meaning">Same {S["devices_in_scope"]} devices in the test window</div>
+    <div class="meaning">Same {S["devices_in_scope"]} devices in the held-out test window</div>
   </div>
 </div>
 <div class="two">
@@ -259,9 +259,9 @@ compare = f"""
 """
 
 hero_extra = f"""
-<p class="hero-point">On the published synthetic test window, <strong>{S["failures_baseline"]} failures become {S["failures_policy"]}</strong> (same {S["devices_in_scope"]} devices). Press Run the demo — sensors → risk → agent tools → payoff, about 18 seconds, no API key.</p>
+<p class="hero-point">Predict days of remaining life, open a skill-matched work order when calibrated risk clears the threshold, and route a technician — offline, no API key. Held-out synthetic test window: <strong>{S["failures_baseline"]} → {S["failures_policy"]} failures</strong> on {S["devices_in_scope"]} devices.</p>
 <div class="btns">
-  <a class="btn p xl" href="#demo" id="hero-run-link">Run the demo</a>
+  <a class="btn p xl" href="#demo" id="hero-run-link">Run pipeline</a>
   <a class="btn" href="{GH}">GitHub</a>
   <a class="btn" href="{PORTFOLIO}">draketalley.ai</a>
 </div>
@@ -276,20 +276,20 @@ sections += section(
 <div class="prose">
 <p>Equipment tends to break before anyone is sent out, so repairs become costly emergency visits. This project predicts how many days each device has left, turns the riskiest ones into work orders, and has an AI agent assign a technician with the right skill in the right region.</p>
 <p>The synthetic fleet has 1,200 devices over a year. The published comparison uses the {S["devices_in_scope"]} still alive at the start of the test window: failures on those devices fell from {S["failures_baseline"]} when every device ran to failure to {S["failures_policy"]} with predictive dispatch, avoiding {S["downtime_h_avoided"]:,.0f} hours of unplanned downtime. These are simulation results, not field results. The point is how a prediction becomes a scheduled job instead of a report nobody acts on.</p>
-<p>The guided demo above replays that loop in the browser on a smaller scored panel. Full numbers are in Results.</p>
+<p>The guided replay above walks the same path on a smaller scored panel. Held-out metrics are under Results (synthetic seed-7).</p>
 </div>
 """,
 )
 sections += f'<div class="wrap">{compare}</div>'
 sections += section(
     "arch",
-    "Architecture",
+    "Pipeline: features → RUL → calibration → policy → ADK tools",
     arch,
     "Routing only considers technicians with the required skill, then prefers the earliest free slot, with a penalty for travelling out of region. The west region has no network-skilled technician on purpose, so those faults must route out of region.",
 )
 sections += section(
     "results",
-    "Results",
+    "Results (synthetic seed-7): RUL MAE + dispatch simulation",
     hero_stats
     + "<p>Seed-7 simulated fleet: 1,200 devices over 365 days. Training uses only labels knowable by day 150, calibration and threshold tuning use days 151–200, and the test window is days 200–364: 703 devices alive at day 200 and 54,101 scored device-days.</p>"
     + chart_card("Failures in the test window, same 703 devices", fail_svg)
@@ -306,7 +306,7 @@ sections += section(
     )
     + "<h3>RUL model, test window</h3>"
     + chart_card("Mean absolute error of remaining useful life (days, capped at 45)", rul_svg)
-    + "<h3>Agent tool-call correctness</h3>"
+    + "<h3>Golden scenarios: tool-call correctness</h3>"
     + table(
         ["Runner", "Scenarios passed", "Tool calls correct", "Plain meaning"],
         [
@@ -333,7 +333,7 @@ sections += section(
 )
 sections += section(
     "run",
-    "Run it locally",
+    "Reproduce locally",
     code(
         "git clone https://github.com/cdtalley/predictive-maintenance-dispatch.git\n"
         "cd predictive-maintenance-dispatch\n"
@@ -376,11 +376,11 @@ body_scripts = (
 
 html_text = page(
     repo="predictive-maintenance-dispatch",
-    title="predictive-maintenance-dispatch: predict failure, then dispatch the right technician",
-    tagline="Equipment fails. This system sends the right technician before it does.",
-    lede="Score remaining useful life from telemetry, open a skill-matched work order when risk clears a threshold, and route a technician — before the emergency roll.",
+    title="Remaining-useful-life model driving an agentic dispatch loop",
+    tagline="Remaining-useful-life model driving an agentic dispatch loop",
+    lede="HistGradientBoosting RUL with time-based split and calibrated P(fail ≤ 21d), risk-threshold policy (P1/P2/P3), skill+region routing, Google ADK tools offline.",
     sections=sections,
-    desc="Interactive predictive-maintenance demo: RUL model and Google ADK dispatch agent on synthetic fleet data. By Drake Talley.",
+    desc="RUL model and Google ADK dispatch agent on synthetic fleet data: calibrated risk, work orders, technician routing. By Drake Talley.",
     kicker="predictive-maintenance-dispatch · live demo",
     hero_extra=hero_extra,
     body_scripts=body_scripts,

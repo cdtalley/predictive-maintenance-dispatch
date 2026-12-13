@@ -44,9 +44,9 @@ nav .nav-wide{display:inline}
 
 header.hero{padding:28px 0 6px}
 .kicker{font:12.5px/1.3 var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
-h1{font-size:clamp(28px,4.6vw,40px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.035em;font-weight:600;max-width:18ch}
-.lede{font-size:16.5px;color:#c9d2e4;max-width:560px;margin:0 0 8px;line-height:1.45}
-.hero-point{font-size:14.5px;color:var(--muted);max-width:560px;margin:0 0 14px;line-height:1.45}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.03em;font-weight:600;max-width:28ch}
+.lede{font-size:16px;color:#c9d2e4;max-width:620px;margin:0 0 8px;line-height:1.45}
+.hero-point{font-size:14px;color:var(--muted);max-width:620px;margin:0 0 14px;line-height:1.45}
 .story{min-height:0}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
 .btn{display:inline-block;padding:10px 16px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--panel);cursor:pointer;font-family:var(--font);font-weight:500}
@@ -488,7 +488,7 @@ def page(
 </head>
 <body>
 <<nav><div class="wrap"><a class="brand" href="{PORTFOLIO}">{AUTHOR}</a>
-<div class="l"><a href="#demo">Demo</a><a href="#console">Explore</a><a class="nav-wide" href="#build">For your team</a><a href="#results">Results</a><a href="{gh}">GitHub</a></div></div></nav>
+<div class="l"><a href="#demo">Pipeline</a><a href="#console">Console</a><a class="nav-wide" href="#build">For your team</a><a href="#results">Results</a><a href="{gh}">GitHub</a></div></div></nav>
 <header class="hero"><div class="wrap">
 <div class="kicker">{esc(kicker or repo)}</div>
 <h1>{esc(tagline)}</h1>

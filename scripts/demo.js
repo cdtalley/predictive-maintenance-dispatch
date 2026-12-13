@@ -387,24 +387,24 @@
   const STORY_STEPS = [
     {
       id: "sense",
-      title: "1 · Spot the drift",
-      beat: "A motor current trace is climbing on a cooler in the north. Sensors say the device is degraded.",
+      title: "1 · Sensor window + fault diagnosis",
+      beat: "Trailing 45-day traces for D0165 (north, access controller). Diagnosis maps drifted z-scores to a suspected motor fault and required mechanical skill.",
     },
     {
       id: "risk",
-      title: "2 · Score the risk",
-      beat: "The RUL model estimates days of life left and a probability of failing inside 21 days. Above the threshold, dispatch is recommended.",
+      title: "2 · RUL + calibrated P(fail ≤ 21d)",
+      beat: "HistGradientBoosting RUL estimate and empirical calibration to P(fail within 21 days). Dispatch opens only when risk ≥ threshold.",
     },
     {
       id: "agent",
-      title: "3 · Run the agent",
-      beat: "Four tools fire in order: health → RUL → work order → technician. Same sequence the Google ADK agent uses offline.",
+      title: "3 · ADK tool sequence",
+      beat: "Deterministic planner through Google ADK: get_device_health → estimate_rul → create_work_order → assign_technician. Offline model, same tool contract.",
     },
     {
       id: "payoff",
-      title: "4 · See the payoff",
+      title: "4 · Test-window vs run-to-failure",
       beat:
-        "The year-long synthetic fleet has 1,200 devices. The published score uses the 703 still alive when the test window starts: waiting for failure left 615 down; predictive dispatch left 15.",
+        "Synthetic seed-7 fleet: 1,200 devices over the year. Held-out score uses the 703 alive at day 200 — 615 failures run-to-failure vs 15 with predictive dispatch.",
     },
   ];
 
@@ -442,11 +442,11 @@
     state.story = null;
     const btn = el("btn-story");
     if (btn) {
-      btn.textContent = "Run the demo";
+      btn.textContent = "Run pipeline";
       btn.setAttribute("aria-pressed", "false");
     }
     const status = el("story-status");
-    if (status) status.textContent = "Ready · about 18 seconds";
+    if (status) status.textContent = "Ready · ~18s guided replay";
   }
 
   function runStory() {
@@ -454,9 +454,9 @@
     stopPipe();
     state.story = { playing: true };
     const btn = el("btn-story");
-    btn.textContent = "Playing…";
+    btn.textContent = "Running…";
     btn.setAttribute("aria-pressed", "true");
-    el("story-status").textContent = "Playing the full path";
+    el("story-status").textContent = "Replaying features → RUL → tools → held-out outcome";
 
     // Pick the highest-risk device as the protagonist
     const hero = panel.devices.slice().sort((a, b) => b.risk_within_horizon - a.risk_within_horizon)[0];
@@ -535,8 +535,8 @@
     });
 
     later(18500, () => {
-      el("story-status").textContent = "Done · explore the console below, or run again";
-      btn.textContent = "Run again";
+      el("story-status").textContent = "Done · open the policy console below, or replay";
+      btn.textContent = "Replay pipeline";
       btn.setAttribute("aria-pressed", "false");
       state.story = null;
       // sync console to final state
@@ -637,36 +637,36 @@
     viz.innerHTML =
       '<div class="story-card payoff">' +
       '<div class="payoff-grid">' +
-      '<div class="payoff-col before"><div class="label">If you wait for failure</div>' +
+      '<div class="payoff-col before"><div class="label">Run-to-failure baseline</div>' +
       '<div class="big bad" id="story-fail-from">' +
       S.failures_baseline +
       "</div>" +
-      '<div class="meaning">Devices that die in the test window with no predictive visits</div></div>' +
-      '<div class="payoff-col after"><div class="label">With predictive dispatch</div>' +
+      '<div class="meaning">Failures in the held-out window with no predictive visits</div></div>' +
+      '<div class="payoff-col after"><div class="label">Predictive dispatch policy</div>' +
       '<div class="big ok" id="story-fail-to">' +
       S.failures_policy +
       "</div>" +
-      '<div class="meaning">Same 703 devices in the test window (alive at day 200)</div></div>' +
+      '<div class="meaning">Same 703 devices (alive at day 200) under the frozen policy</div></div>' +
       "</div>" +
       '<div class="story-metrics">' +
-      metric("Downtime avoided", Math.round(S.downtime_h_avoided).toLocaleString() + " h", "Unplanned hours not spent waiting on a broken unit") +
+      metric("Downtime hours avoided", Math.round(S.downtime_h_avoided).toLocaleString() + " h", "Unplanned hours not spent waiting on a broken unit") +
       metric(
-        "Cost under assumptions",
+        "Policy cost (stated $)",
         "$" + Math.round(S.cost_policy).toLocaleString(),
         "Down from $" +
           Math.round(S.cost_baseline).toLocaleString() +
           " using the stated $/hour and roll costs"
       ) +
       metric(
-        "RUL error",
+        "RUL MAE (days)",
         results.rul_model_test.mae_days.toFixed(2) + " d",
         "vs " +
           results.rul_model_test.baseline_constant_mae_days.toFixed(2) +
-          " d for a constant guess"
+          " d constant-baseline MAE on the same test rows"
       ) +
       "</div>" +
       '<div class="chart-box"><svg id="story-cum" role="img" aria-label="Cumulative failures"></svg></div>' +
-      '<p class="story-caption">Cumulative failures on those 703 devices over the test window. Red = run to failure. Blue = predictive dispatch. Fleet size overall: 1,200. Synthetic data.</p>' +
+      '<p class="story-caption">Cumulative failures on those 703 devices over days 200–364. Red = run-to-failure. Blue = predictive dispatch. Fleet size overall: 1,200. Synthetic data.</p>' +
       '<span id="story-down" class="sr-only"></span><span id="story-cost" class="sr-only"></span>' +
       "</div>";
   }
@@ -798,7 +798,7 @@
     if (!box) return;
     if (!state.pipeline.length) {
       box.innerHTML =
-        '<p class="pipe-empty">Select a device, then Step or Run agent — or press <strong>Run the demo</strong> above for the guided path.</p>';
+        '<p class="pipe-empty">Select a device, then Step or Run agent — or press <strong>Run pipeline</strong> above for the guided path.</p>';
       return;
     }
     box.innerHTML = state.pipeline
@@ -998,7 +998,7 @@
           state.pipelineIdx = state.pipeline.length - 1;
         }
         renderStoryViz(i, hero);
-        el("story-status").textContent = "Step " + (i + 1) + " of 4 · press Run the demo to play through";
+        el("story-status").textContent = "Step " + (i + 1) + " of 4 · press Run pipeline to replay";
       })
     );
   }
@@ -1009,5 +1009,5 @@
   // Initial story idle state
   setStoryStep(0);
   renderStoryViz(0, panel.devices[0]);
-  el("story-status").textContent = "Ready · about 18 seconds";
+  el("story-status").textContent = "Ready · ~18s guided replay";
 })();
