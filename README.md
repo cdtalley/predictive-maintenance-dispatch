@@ -13,6 +13,15 @@
 
 [![Interactive dispatch demo](docs/demo.png)](https://predictive-maintenance-dispatch.vercel.app)
 
+## Client story (illustrative scenario · not a named customer)
+
+1. **The situation.** An IoT / HVAC operator with regional field crews wants fewer unplanned outages without sending a truck for every noisy sensor spike.
+2. **What breaks.** Devices fail quietly until a customer complains; the visit becomes an emergency roll—often the wrong skill or region—and downtime has already started. A RUL score alone does not decide who goes when.
+3. **What I built.** Drake Talley built a remaining-useful-life model with calibrated P(fail ≤ 21d), a risk-threshold policy (P1/P2/P3), and a Google ADK agent that opens skill-matched work orders and routes technicians—offline, no API key.
+4. **How you know it works.** Synthetic seed-7 held-out window (703 devices alive at day 200): failures 615 → 15; RUL MAE 2.68 d vs 10.03 d constant baseline; 26/26 golden ADK tool calls offline.
+
+**Roles this maps to:** Forward Deployed Engineer, AI Engineer, Data Scientist, ML Engineer.
+
 ## In plain language
 
 Equipment tends to break before anyone is sent out, so repairs become costly emergency visits. This project predicts how many days each device has left, turns the riskiest ones into work orders, and has an AI agent assign a technician with the right skill in the right region. The synthetic fleet has 1,200 devices over a year; the published comparison uses the 703 still alive at the start of the test window. Failures on those 703 fell from 615 when every device ran to failure to 15 with predictive dispatch, avoiding 27,550 hours of unplanned downtime. These are simulation results, not field results. The point is how a prediction becomes a scheduled job instead of a report nobody acts on.

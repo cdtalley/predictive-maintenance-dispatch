@@ -387,24 +387,24 @@
   const STORY_STEPS = [
     {
       id: "sense",
-      title: "1 · Sensor window + fault diagnosis",
-      beat: "Trailing 45-day traces for D0165 (north, access controller). Diagnosis maps drifted z-scores to a suspected motor fault and required mechanical skill.",
+      title: "1 · Situation: regional fleet, limited crews",
+      beat: "Illustrative IoT / HVAC operator. Trailing sensors on D0165 show motor drift; crews are skill- and region-constrained.",
     },
     {
       id: "risk",
-      title: "2 · RUL + calibrated P(fail ≤ 21d)",
-      beat: "HistGradientBoosting RUL estimate and empirical calibration to P(fail within 21 days). Dispatch opens only when risk ≥ threshold.",
+      title: "2 · Break: silent failure → emergency roll",
+      beat: "Without a gated visit, the unit fails into an emergency truck roll. RUL + calibrated P(fail ≤ 21d) is what decides whether to open an order.",
     },
     {
       id: "agent",
-      title: "3 · ADK tool sequence",
-      beat: "Deterministic planner through Google ADK: get_device_health → estimate_rul → create_work_order → assign_technician. Offline model, same tool contract.",
+      title: "3 · Build: RUL → policy → ADK dispatch",
+      beat: "Google ADK tool sequence (offline): get_device_health → estimate_rul → create_work_order → assign_technician with skill, then region, then load.",
     },
     {
       id: "payoff",
-      title: "4 · Test-window vs run-to-failure",
+      title: "4 · Check: held-out 615→15 (synthetic)",
       beat:
-        "Synthetic seed-7 fleet: 1,200 devices over the year. Held-out score uses the 703 alive at day 200 — 615 failures run-to-failure vs 15 with predictive dispatch.",
+        "Synthetic seed-7: 1,200 devices in the year; score uses the 703 alive at day 200. Run-to-failure 615 failures vs 15 under predictive dispatch; RUL MAE 2.68 d vs 10.03 d baseline.",
     },
   ];
 
